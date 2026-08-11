@@ -1,7 +1,15 @@
 import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
 
-/** Shape produced by `scripts/extract-content.mjs`. */
+/**
+ * Frontmatter shape produced by `scripts/json-to-markdown.mjs` (originally
+ * `scripts/extract-content.mjs`). The body itself — previously the `html`
+ * field — is now the Markdown content of each entry, rendered via
+ * `render(entry)`. `wordCount` and `toc` are computed from that body at
+ * build time by the remark plugin in `src/lib/remark-content-meta.mjs`
+ * rather than stored here, so they can't drift once an editor changes the
+ * body in Tina.
+ */
 const base = z.object({
   slug: z.string(),
   url: z.string(),
@@ -13,16 +21,11 @@ const base = z.object({
   categories: z.array(z.string()).default([]),
   publishedAt: z.string().nullable(),
   updatedAt: z.string().nullable(),
-  wordCount: z.number(),
-  toc: z
-    .array(z.object({ id: z.string(), text: z.string(), level: z.number() }))
-    .default([]),
-  html: z.string(),
 });
 
 const collection = (dir: string) =>
   defineCollection({
-    loader: glob({ pattern: "*.json", base: `./src/content/${dir}` }),
+    loader: glob({ pattern: "*.md", base: `./src/content/${dir}` }),
     schema: base,
   });
 

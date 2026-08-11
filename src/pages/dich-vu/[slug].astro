@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 import BookingForm from "../../components/BookingForm.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
@@ -8,7 +8,9 @@ import RichText from "../../components/RichText.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import { CONTACT, SITE } from "../../consts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { servicesRankedByWordCount } from "../../lib/content";
 import { breadcrumbSchema, serviceSchema } from "../../lib/schema";
+import type { TocItem } from "../../lib/remark-content-meta";
 
 export const getStaticPaths = (async () => {
   const services = await getCollection("services");
@@ -23,11 +25,13 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { service } = Astro.props as Props;
 const data = service.data;
 
-const services = await getCollection("services");
-const related = services
-  .filter((s) => s.data.slug !== data.slug)
-  .sort((a, b) => b.data.wordCount - a.data.wordCount)
-  .slice(0, 6);
+const { Content, remarkPluginFrontmatter } = await render(service);
+const toc = remarkPluginFrontmatter.toc as TocItem[];
+
+const related = (await servicesRankedByWordCount())
+  .filter((r) => r.entry.data.slug !== data.slug)
+  .slice(0, 6)
+  .map((r) => r.entry);
 
 const shortTitle = data.title.split(":")[0].trim();
 ---
@@ -80,11 +84,13 @@ const shortTitle = data.title.split(":")[0].trim();
     <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
       {/* min-w-0 keeps wide comparison tables from stretching the column. */}
       <div class="min-w-0">
-        <RichText html={data.html} />
+        <RichText>
+          <Content />
+        </RichText>
       </div>
 
       <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
-        <TableOfContents items={data.toc} title="Nội dung chính" />
+        <TableOfContents items={toc} title="Nội dung chính" />
         <div class="rounded-xl border border-brand-200 bg-brand-50 p-5">
           <h2 class="font-display text-base text-brand-900">Cần tư vấn trực tiếp?</h2>
           <p class="mt-2 text-sm text-brand-800">

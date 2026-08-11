@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { CollectionEntry, render } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BookingForm from "./BookingForm.astro";
@@ -9,12 +9,18 @@ import RichText from "./RichText.astro";
 import TableOfContents from "./TableOfContents.astro";
 import { CATEGORY_LABELS, SITE } from "../consts";
 import { byNewest, formatDate, readingTime } from "../lib/format";
+import type { TocItem } from "../lib/remark-content-meta";
+
+type RenderResult = Awaited<ReturnType<typeof render>>;
 
 interface Props {
   post: CollectionEntry<"posts">;
+  Content: RenderResult["Content"];
+  toc: TocItem[];
+  wordCount: number;
 }
 
-const { post } = Astro.props;
+const { post, Content, toc, wordCount } = Astro.props;
 const data = post.data;
 
 const posts = await getCollection("posts");
@@ -28,7 +34,7 @@ const related = posts
 
 // For 19 of the posts the OG image is simply the first in-body image, so
 // showing it again as a hero would repeat it.
-const showHero = Boolean(data.heroImage) && !data.html.includes(data.heroImage ?? "");
+const showHero = Boolean(data.heroImage) && !post.body?.includes(data.heroImage ?? "");
 ---
 
 <div class="border-b border-slate-200 bg-slate-50">
@@ -51,7 +57,7 @@ const showHero = Boolean(data.heroImage) && !data.html.includes(data.heroImage ?
     <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
       {data.publishedAt && <time datetime={data.publishedAt}>{formatDate(data.publishedAt)}</time>}
       <span aria-hidden="true" class="text-slate-300">·</span>
-      <span>{readingTime(data.wordCount)}</span>
+      <span>{readingTime(wordCount)}</span>
     </p>
   </header>
 
@@ -70,11 +76,13 @@ const showHero = Boolean(data.heroImage) && !data.html.includes(data.heroImage ?
           />
         )
       }
-      <RichText html={data.html} />
+      <RichText>
+        <Content />
+      </RichText>
     </div>
 
     <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
-      <TableOfContents items={data.toc} />
+      <TableOfContents items={toc} />
       <div class="rounded-xl border border-brand-200 bg-brand-50 p-5">
         <h2 class="font-display text-base text-brand-900">Đặt lịch thăm khám</h2>
         <p class="mt-2 text-sm text-brand-800">

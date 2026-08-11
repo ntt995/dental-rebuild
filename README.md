@@ -28,6 +28,27 @@ npm run build        # static output in dist/
 npm run preview      # serve dist/
 ```
 
+## Editing content with TinaCMS
+
+Content (`src/content/{posts,pages,services,categories}/*.md`) is meant to be
+edited through Tina, not by hand:
+
+```bash
+npm run cms          # http://localhost:4321/admin/index.html
+```
+
+This runs a local Tina GraphQL server alongside `astro dev` and writes edits
+straight to the Markdown files in this repo — no Tina Cloud account needed for
+local editing. `tina/config.ts` defines the four collections; all of them
+share the frontmatter shape in `src/content.config.ts`'s `base` schema, so keep
+the two in sync if you add a field.
+
+For a **hosted** editor against the deployed site (what a non-technical editor
+would actually use), connect this repo in the
+[Tina Cloud](https://app.tina.io) dashboard and set `TINA_CLIENT_ID` /
+`TINA_TOKEN` in the environment — `tina/config.ts` picks them up automatically.
+That requires the repo to be pushed to GitHub first.
+
 The repository ships the extracted content (`src/content`) but not the HTML
 snapshot or the images, both of which are regenerable:
 
@@ -37,6 +58,23 @@ npm run migrate:content  # _source/pages -> src/content/*.json + image manifest
 npm run migrate:images   # download and re-encode images into public/images
 npm run migrate          # content + images
 ```
+
+> **Content is now edited through TinaCMS, not by re-running the migration.**
+> `src/content/*/*.json` was a one-time conversion target, converted to
+> Markdown + frontmatter (`src/content/*/*.md`) via `scripts/json-to-markdown.mjs`
+> so TinaCMS's rich-text editor has real prose to work with. `npm run
+> migrate:content` still exists for pulling in genuinely new pages from the
+> source site, but running it against a slug that's already been hand-edited
+> in Tina will silently overwrite that editor's work — it regenerates JSON,
+> not the Markdown files Tina and the site now read. Treat `crawl` /
+> `migrate:content` as a bulk-import tool for new content, not a routine
+> command, and re-run `scripts/json-to-markdown.mjs` (or hand-convert) for
+> anything it pulls in before publishing.
+>
+> `wordCount` and the table of contents are no longer stored in frontmatter —
+> both are computed from the Markdown body at build time (see
+> `src/lib/remark-content-meta.ts`), so they can't go stale when an editor
+> changes headings or copy in Tina.
 
 ## How the migration works
 
@@ -50,7 +88,9 @@ their pagination. This matters: the sitemaps list 68 URLs, but the site serves
 ### `scripts/extract-content.mjs`
 
 Turns each page into a JSON entry for an Astro content collection
-(`services`, `posts`, `pages`, `categories`).
+(`services`, `posts`, `pages`, `categories`). This JSON is an intermediate
+format only — `scripts/json-to-markdown.mjs` converts it to the Markdown
+files under `src/content/*/*.md` that Astro and Tina actually read.
 
 The source markup nests every block in `wp-block-uagb-*` wrappers that carry
 only presentational classes, so most of the work is unwrapping those and

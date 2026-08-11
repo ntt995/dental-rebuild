@@ -1,13 +1,9 @@
 ---
-interface Props {
-  html: string;
-}
-
-const { html } = Astro.props;
 ---
 
-{/* Migrated WordPress markup; styling comes from the prose-article utility. */}
-<div class="prose-article rich-text" set:html={html} />
+<div class="prose-article rich-text">
+  <slot />
+</div>
 
 <style is:global>
   /* Migrated copy contains bare URLs that would otherwise widen the page. */

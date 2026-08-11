@@ -1,23 +1,29 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { CollectionEntry, render } from "astro:content";
 
 import BookingForm from "./BookingForm.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import RichText from "./RichText.astro";
 import TableOfContents from "./TableOfContents.astro";
 import { CONTACT } from "../consts";
+import type { TocItem } from "../lib/remark-content-meta";
+
+type RenderResult = Awaited<ReturnType<typeof render>>;
 
 interface Props {
   page: CollectionEntry<"pages">;
+  Content: RenderResult["Content"];
+  toc: TocItem[];
+  wordCount: number;
 }
 
-const { page } = Astro.props;
+const { page, Content, toc, wordCount } = Astro.props;
 const data = page.data;
 
 /** These two were mostly form and map on the original, so they get components. */
 const showBooking = data.slug === "dat-lich-kham";
 const showContact = data.slug === "lien-he-nha-khoa-saigon";
-const hasProse = data.wordCount > 60;
+const hasProse = wordCount > 60;
 ---
 
 <div class="border-b border-slate-200 bg-slate-50">
@@ -119,11 +125,13 @@ const hasProse = data.wordCount > 60;
       <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         {/* min-w-0 keeps wide pricing tables from stretching the column. */}
         <div class="min-w-0">
-          <RichText html={data.html} />
+          <RichText>
+            <Content />
+          </RichText>
         </div>
-        {data.toc.length > 2 && (
+        {toc.length > 2 && (
           <aside class="lg:sticky lg:top-24 lg:self-start">
-            <TableOfContents items={data.toc} title="Nội dung" />
+            <TableOfContents items={toc} title="Nội dung" />
           </aside>
         )}
       </div>

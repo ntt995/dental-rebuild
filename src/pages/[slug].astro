@@ -1,13 +1,14 @@
 ---
 import type { GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 import PageBody from "../components/PageBody.astro";
 import PostBody from "../components/PostBody.astro";
 import { CATEGORY_LABELS } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { articleSchema, breadcrumbSchema } from "../lib/schema";
+import type { TocItem } from "../lib/remark-content-meta";
 
 /**
  * Posts and standalone pages share this route because both emit
@@ -46,6 +47,10 @@ const { post, page } = Astro.props as Props;
 const entry = post ?? page;
 const data = entry.data;
 
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const toc = remarkPluginFrontmatter.toc as TocItem[];
+const wordCount = remarkPluginFrontmatter.wordCount as number;
+
 const primaryCategory = data.categories[0] ?? "kien-thuc-nha-khoa";
 const categoryLabel = CATEGORY_LABELS[primaryCategory] ?? "Kiến thức nha khoa";
 
@@ -58,7 +63,7 @@ const schema = post
         image: data.heroImage,
         publishedAt: data.publishedAt,
         updatedAt: data.updatedAt,
-        wordCount: data.wordCount,
+        wordCount,
       }),
       breadcrumbSchema([
         { name: categoryLabel, url: `/category/${primaryCategory}` },
@@ -78,5 +83,9 @@ const schema = post
   updatedAt={data.updatedAt}
   schema={schema}
 >
-  {post ? <PostBody post={post} /> : <PageBody page={page!} />}
+  {post ? (
+    <PostBody post={post} Content={Content} toc={toc} wordCount={wordCount} />
+  ) : (
+    <PageBody page={page!} Content={Content} toc={toc} wordCount={wordCount} />
+  )}
 </BaseLayout>

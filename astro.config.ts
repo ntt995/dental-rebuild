@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 import { SITE } from "./src/consts";
+import { remarkContentMeta } from "./src/lib/remark-content-meta";
 
 export default defineConfig({
   site: SITE.origin,
@@ -12,4 +13,5 @@ export default defineConfig({
   build: { format: "file" },
   trailingSlash: "never",
   vite: { plugins: [tailwindcss()] },
+  markdown: { remarkPlugins: [remarkContentMeta] },
 });

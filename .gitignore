@@ -13,3 +13,7 @@ public/images/
 .env.*
 !.env.example
 .DS_Store
+
+# TinaCMS's generated GraphQL client/types and the built admin UI.
+tina/__generated__/
+public/admin/

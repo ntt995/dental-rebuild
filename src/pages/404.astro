@@ -1,13 +1,9 @@
 ---
-import { getCollection } from "astro:content";
-
 import { CONTACT, SITE } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { servicesRankedByWordCount } from "../lib/content";
 
-const services = await getCollection("services");
-const suggestions = services
-  .sort((a, b) => b.data.wordCount - a.data.wordCount)
-  .slice(0, 8);
+const suggestions = (await servicesRankedByWordCount()).slice(0, 8).map((r) => r.entry);
 ---
 
 <BaseLayout title={`Không tìm thấy trang — ${SITE.name}`} path="/404" noindex>
