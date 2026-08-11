@@ -1,0 +1,31 @@
+---
+interface Props {
+  items: { id: string; text: string; level: number }[];
+  title?: string;
+}
+
+const { items, title = "Nội dung bài viết" } = Astro.props;
+---
+
+{
+  items.length > 2 && (
+    <nav aria-label={title} class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+      <h2 class="font-display text-base text-ink">{title}</h2>
+      <ol class="mt-3 space-y-1.5">
+        {items.map((item) => (
+          <li class:list={[item.level === 3 && "ml-4"]}>
+            <a
+              href={`#${item.id}`}
+              class:list={[
+                "block text-slate-600 transition-colors hover:text-brand-700",
+                item.level === 2 ? "text-sm font-medium" : "text-sm",
+              ]}
+            >
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

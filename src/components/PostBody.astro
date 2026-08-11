@@ -1,0 +1,126 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+import BookingForm from "./BookingForm.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import PostCard from "./PostCard.astro";
+import RichText from "./RichText.astro";
+import TableOfContents from "./TableOfContents.astro";
+import { CATEGORY_LABELS, SITE } from "../consts";
+import { byNewest, formatDate, readingTime } from "../lib/format";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const data = post.data;
+
+const posts = await getCollection("posts");
+const primaryCategory = data.categories[0] ?? "kien-thuc-nha-khoa";
+const categoryLabel = CATEGORY_LABELS[primaryCategory] ?? "Kiến thức nha khoa";
+
+const related = posts
+  .filter((p) => p.data.slug !== data.slug && p.data.categories.includes(primaryCategory))
+  .sort(byNewest)
+  .slice(0, 4);
+
+// For 19 of the posts the OG image is simply the first in-body image, so
+// showing it again as a hero would repeat it.
+const showHero = Boolean(data.heroImage) && !data.html.includes(data.heroImage ?? "");
+---
+
+<div class="border-b border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-7xl px-4 py-4 lg:px-8">
+    <Breadcrumbs
+      items={[{ name: categoryLabel, url: `/category/${primaryCategory}` }, { name: data.title }]}
+    />
+  </div>
+</div>
+
+<article class="mx-auto max-w-7xl px-4 py-10 lg:px-8 lg:py-14">
+  <header class="max-w-3xl">
+    <a
+      href={`/category/${primaryCategory}`}
+      class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700"
+    >
+      {categoryLabel}
+    </a>
+    <h1 class="mt-4 text-3xl leading-tight text-ink sm:text-4xl">{data.title}</h1>
+    <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+      {data.publishedAt && <time datetime={data.publishedAt}>{formatDate(data.publishedAt)}</time>}
+      <span aria-hidden="true" class="text-slate-300">·</span>
+      <span>{readingTime(data.wordCount)}</span>
+    </p>
+  </header>
+
+  <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+    {/* min-w-0 keeps wide pricing tables from stretching the column. */}
+    <div class="min-w-0">
+      {/* Capped height: some OG images are tall infographics. */}
+      {
+        showHero && (
+          <img
+            src={data.heroImage!}
+            alt={data.title}
+            fetchpriority="high"
+            decoding="async"
+            class="mb-8 max-h-[30rem] w-full rounded-xl object-cover object-top"
+          />
+        )
+      }
+      <RichText html={data.html} />
+    </div>
+
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <TableOfContents items={data.toc} />
+      <div class="rounded-xl border border-brand-200 bg-brand-50 p-5">
+        <h2 class="font-display text-base text-brand-900">Đặt lịch thăm khám</h2>
+        <p class="mt-2 text-sm text-brand-800">
+          Bác sĩ chuyên khoa của {SITE.short} sẽ tư vấn miễn phí cho tình trạng của bạn.
+        </p>
+        <a
+          href="/dat-lich-kham"
+          class="mt-4 inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+        >
+          Đặt lịch ngay
+        </a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+{
+  related.length > 0 && (
+    <section class="border-t border-slate-200 bg-slate-50 py-14">
+      <div class="mx-auto max-w-7xl px-4 lg:px-8">
+        <h2 class="text-2xl text-ink">Bài viết liên quan</h2>
+        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {related.map((item) => (
+            <li>
+              <PostCard
+                href={item.data.url}
+                title={item.data.title}
+                image={item.data.heroImage}
+                date={item.data.publishedAt}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<section class="mx-auto max-w-7xl px-4 py-14 lg:px-8">
+  <div class="grid gap-10 rounded-2xl border border-slate-200 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2 class="text-2xl text-ink sm:text-3xl">Cần bác sĩ tư vấn?</h2>
+      <p class="mt-3 text-slate-600">
+        Để lại thông tin, đội ngũ chăm sóc khách hàng sẽ gọi lại cho bạn trong thời gian sớm nhất.
+      </p>
+    </div>
+    <BookingForm />
+  </div>
+</section>

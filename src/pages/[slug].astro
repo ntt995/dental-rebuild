@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+import PageBody from "../components/PageBody.astro";
+import PostBody from "../components/PostBody.astro";
+import { CATEGORY_LABELS } from "../consts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { articleSchema, breadcrumbSchema } from "../lib/schema";
+
+/**
+ * Posts and standalone pages share this route because both emit
+ * `dist/<slug>.html`, which is exactly what the original URLs point at:
+ * `/nho-rang-xong-nen-kieng-an-gi.html` for posts and `/lien-he-nha-khoa-saigon`
+ * for pages. The canonical URL comes from the entry, not from the route.
+ */
+type Props =
+  | { post: CollectionEntry<"posts">; page?: undefined }
+  | { post?: undefined; page: CollectionEntry<"pages"> };
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const [posts, pages] = await Promise.all([
+    getCollection("posts"),
+    getCollection("pages"),
+  ]);
+
+  const seen = new Set<string>();
+  const routes: { params: { slug: string }; props: Props }[] = [];
+
+  for (const post of posts) {
+    seen.add(post.data.slug);
+    routes.push({ params: { slug: post.data.slug }, props: { post } });
+  }
+  for (const page of pages) {
+    if (seen.has(page.data.slug)) {
+      throw new Error(`Slug collision between a post and a page: ${page.data.slug}`);
+    }
+    routes.push({ params: { slug: page.data.slug }, props: { page } });
+  }
+
+  return routes;
+};
+
+const { post, page } = Astro.props as Props;
+const entry = post ?? page;
+const data = entry.data;
+
+const primaryCategory = data.categories[0] ?? "kien-thuc-nha-khoa";
+const categoryLabel = CATEGORY_LABELS[primaryCategory] ?? "Kiến thức nha khoa";
+
+const schema = post
+  ? [
+      articleSchema({
+        title: data.title,
+        description: data.description,
+        url: data.url,
+        image: data.heroImage,
+        publishedAt: data.publishedAt,
+        updatedAt: data.updatedAt,
+        wordCount: data.wordCount,
+      }),
+      breadcrumbSchema([
+        { name: categoryLabel, url: `/category/${primaryCategory}` },
+        { name: data.title, url: data.url },
+      ]),
+    ]
+  : [breadcrumbSchema([{ name: data.title, url: data.url }])];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  path={data.url}
+  image={data.heroImage}
+  type={post ? "article" : "website"}
+  publishedAt={data.publishedAt}
+  updatedAt={data.updatedAt}
+  schema={schema}
+>
+  {post ? <PostBody post={post} /> : <PageBody page={page!} />}
+</BaseLayout>

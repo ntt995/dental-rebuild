@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+
+import { CONTACT, SITE } from "../consts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const services = await getCollection("services");
+const suggestions = services
+  .sort((a, b) => b.data.wordCount - a.data.wordCount)
+  .slice(0, 8);
+---
+
+<BaseLayout title={`Không tìm thấy trang — ${SITE.name}`} path="/404" noindex>
+  <section class="mx-auto max-w-3xl px-4 py-24 text-center lg:px-8">
+    <p class="font-display text-6xl text-brand-200">404</p>
+    <h1 class="mt-4 text-3xl text-ink sm:text-4xl">Không tìm thấy trang này</h1>
+    <p class="mt-4 text-slate-600">
+      Trang bạn tìm có thể đã được đổi đường dẫn hoặc không còn tồn tại. Bạn có thể quay về trang
+      chủ hoặc xem các dịch vụ bên dưới.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+      >
+        Về trang chủ
+      </a>
+      <a
+        href={`tel:${CONTACT.phones[0]}`}
+        class="rounded-lg border border-brand-300 px-6 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+      >
+        Gọi {CONTACT.phoneDisplay[0]}
+      </a>
+    </div>
+
+    <ul class="mt-12 flex flex-wrap justify-center gap-2.5">
+      {
+        suggestions.map((service) => (
+          <li>
+            <a
+              href={service.data.url}
+              class="inline-flex rounded-lg border border-slate-200 px-4 py-2.5 text-sm text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
+            >
+              {service.data.title.split(":")[0].trim()}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

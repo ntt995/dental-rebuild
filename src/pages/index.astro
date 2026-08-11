@@ -1,0 +1,380 @@
+---
+import { getCollection } from "astro:content";
+
+import BookingForm from "../components/BookingForm.astro";
+import PostCard from "../components/PostCard.astro";
+import { CONTACT, FEATURED_SERVICES, SITE } from "../consts";
+import home from "../data/home.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { byNewest } from "../lib/format";
+import { websiteSchema } from "../lib/schema";
+
+const services = await getCollection("services");
+const posts = await getCollection("posts");
+
+const serviceBySlug = new Map(services.map((s) => [s.data.slug, s]));
+const featured = FEATURED_SERVICES.map((slug) => serviceBySlug.get(slug)).filter(
+  (s): s is NonNullable<typeof s> => Boolean(s),
+);
+
+const knowledge = posts
+  .filter((p) => p.data.categories.includes("kien-thuc-nha-khoa"))
+  .sort(byNewest)
+  .slice(0, 8);
+const news = posts
+  .filter((p) => p.data.categories.some((c) => c === "tin-tuc-su-kien" || c === "thanh-tich"))
+  .sort(byNewest)
+  .slice(0, 8);
+
+const benefitIcons: Record<string, string> = {
+  doctor: "M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-7 18a7 7 0 0 1 14 0",
+  hands: "M4 12h4l3 6 4-12 2 6h3",
+  chair: "M6 4h12v7H6zM4 11h16v4H4zm3 4v5m10-5v5",
+  service: "M12 3v18M3 12h18",
+  connect: "M8 12a4 4 0 1 1 8 0 4 4 0 0 1-8 0Zm-5 0h4m10 0h4",
+  card: "M3 7h18v10H3zM3 11h18",
+};
+---
+
+<BaseLayout
+  title={`${SITE.name} — ${SITE.tagline}`}
+  description="Nha khoa Saigon tại 5A Tân Canh, TP.HCM: niềng răng, trồng răng implant, bọc răng sứ, nhổ răng khôn, điều trị tủy. Bác sĩ chuyên khoa, thiết bị hiện đại."
+  path="/"
+  image={home.hero.image}
+  schema={[websiteSchema()]}
+>
+  <section class="bg-linear-to-b from-brand-50 to-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
+      <div>
+        <p class="inline-flex rounded-full bg-brand-100 px-3.5 py-1.5 text-xs font-medium tracking-wide text-brand-800 uppercase">
+          {home.hero.eyebrow}
+        </p>
+        <h1 class="mt-5 text-3xl leading-tight text-ink sm:text-4xl lg:text-5xl">
+          {home.hero.title}
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-600 lg:text-lg">{home.hero.lead}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/dat-lich-kham"
+            class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+          >
+            Đặt lịch thăm khám
+          </a>
+          <a
+            href={`tel:${CONTACT.phones[0]}`}
+            class="rounded-lg border border-brand-300 px-6 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+          >
+            Gọi {CONTACT.phoneDisplay[0]}
+          </a>
+        </div>
+        <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+          {
+            home.stats.map((stat) => (
+              <div>
+                <dt class="font-display text-2xl text-brand-600 lg:text-3xl">{stat.value}</dt>
+                <dd class="mt-1 text-xs leading-snug text-slate-600">{stat.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="relative">
+        <img
+          src={home.hero.image}
+          alt={`Không gian ${SITE.name}`}
+          width="720"
+          height="540"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full rounded-2xl object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl text-ink sm:text-3xl">{home.benefits.title}</h2>
+      <p class="mt-3 text-slate-600">{home.benefits.lead}</p>
+    </div>
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        home.benefits.items.map((item) => (
+          <li class="flex gap-4 rounded-xl border border-slate-200 p-5 transition hover:border-brand-300">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+                <path
+                  d={benefitIcons[item.icon] ?? benefitIcons.service}
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <p class="text-sm leading-relaxed text-slate-700">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="bg-slate-50 py-16">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl text-ink sm:text-3xl">Dịch vụ nha khoa tại {SITE.name}</h2>
+        <p class="mt-3 text-slate-600">
+          Những dịch vụ nổi bật được nhiều khách hàng lựa chọn tại {SITE.name}.
+        </p>
+      </div>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {
+          featured.map((service) => (
+            <li>
+              <a
+                href={service.data.url}
+                class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-brand-300"
+              >
+                <span class="block aspect-[16/10] overflow-hidden bg-slate-100">
+                  {service.data.heroImage ? (
+                    <img
+                      src={service.data.heroImage}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <span class="grid h-full w-full place-items-center font-display text-3xl text-brand-200">
+                      F
+                    </span>
+                  )}
+                </span>
+                <span class="flex flex-1 flex-col p-4">
+                  <span class="font-display text-base text-ink transition-colors group-hover:text-brand-700">
+                    {service.data.title.split(":")[0]}
+                  </span>
+                  <span class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-700">
+                    Xem chi tiết <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <img
+        src={home.doctor.image}
+        alt={home.doctor.name}
+        width="640"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        class="w-full rounded-2xl object-cover"
+      />
+      <div>
+        <h2 class="text-2xl text-ink sm:text-3xl">Đội ngũ chuyên môn</h2>
+        <p class="mt-3 text-slate-600">
+          Đội ngũ bác sĩ tại {SITE.name} là những chuyên gia giàu kinh nghiệm, tận tâm, không
+          ngừng cập nhật công nghệ tiên tiến.
+        </p>
+        <h3 class="mt-8 font-display text-xl text-brand-700">{home.doctor.name}</h3>
+        <p class="mt-1 text-sm text-slate-500">{home.doctor.role}</p>
+        <ul class="mt-5 space-y-3">
+          {
+            home.doctor.points.map((point) => (
+              <li class="flex gap-3 text-sm leading-relaxed text-slate-700">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
+                {point}
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={home.doctor.href}
+          class="mt-7 inline-flex rounded-lg border border-brand-300 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+        >
+          Tìm hiểu về bác sĩ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-900 py-16 text-white">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div>
+          <h2 class="text-2xl text-white sm:text-3xl">{home.vision.title}</h2>
+          <p class="mt-3 leading-relaxed text-brand-100">{home.vision.body}</p>
+        </div>
+        <div>
+          <h2 class="text-2xl text-white sm:text-3xl">{home.mission.title}</h2>
+          <p class="mt-3 leading-relaxed text-brand-100">{home.mission.body}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="max-w-3xl">
+      <h2 class="text-2xl text-ink sm:text-3xl">{home.testimonials.title}</h2>
+      <p class="mt-3 text-slate-600">{home.testimonials.lead}</p>
+    </div>
+    <ul class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        home.testimonials.items.map((item) => (
+          <li class="rounded-xl border border-slate-200 p-6">
+            <p class="text-gold-400" aria-label={`${item.rating} trên 5 sao`}>
+              {"★".repeat(item.rating)}
+            </p>
+            <blockquote class="mt-3 text-sm leading-relaxed text-slate-700">{item.text}</blockquote>
+            <p class="mt-4 font-display text-sm text-ink">{item.name}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="bg-slate-50 py-16">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div>
+          <h2 class="text-xl text-ink sm:text-2xl">{home.partners.title}</h2>
+          <p class="mt-3 text-sm text-slate-600">{home.partners.lead}</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {
+              home.partners.items.map((name) => (
+                <li class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600">
+                  {name}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-xl text-ink sm:text-2xl">{home.insurance.title}</h2>
+          <p class="mt-3 text-sm text-slate-600">{home.insurance.lead}</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {
+              home.insurance.items.map((name) => (
+                <li class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600">
+                  {name}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    knowledge.length > 0 && (
+      <section class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl text-ink sm:text-3xl">Kiến thức nha khoa</h2>
+            <p class="mt-3 text-slate-600">
+              Tổng hợp các bài viết mới nhất từ đội ngũ bác sĩ chuyên môn tại {SITE.name}.
+            </p>
+          </div>
+          <a
+            href="/category/kien-thuc-nha-khoa"
+            class="text-sm font-semibold text-brand-700 hover:underline"
+          >
+            Xem tất cả →
+          </a>
+        </div>
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {knowledge.map((post) => (
+            <li>
+              <PostCard
+                href={post.data.url}
+                title={post.data.title}
+                image={post.data.heroImage}
+                date={post.data.publishedAt}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    news.length > 0 && (
+      <section class="bg-slate-50 py-16">
+        <div class="mx-auto max-w-7xl px-4 lg:px-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="max-w-2xl">
+              <h2 class="text-2xl text-ink sm:text-3xl">Tin tức — Sự kiện — Chứng nhận</h2>
+              <p class="mt-3 text-slate-600">
+                Những tin tức, sự kiện mới nhất từ {SITE.name}.
+              </p>
+            </div>
+            <a
+              href="/category/tin-tuc-su-kien"
+              class="text-sm font-semibold text-brand-700 hover:underline"
+            >
+              Xem tất cả →
+            </a>
+          </div>
+          <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {news.map((post) => (
+              <li>
+                <PostCard
+                  href={post.data.url}
+                  title={post.data.title}
+                  image={post.data.heroImage}
+                  date={post.data.publishedAt}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section id="dat-lich" class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-10 rounded-2xl border border-slate-200 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-2xl text-ink sm:text-3xl">Đặt lịch thăm khám cùng {SITE.name}</h2>
+        <p class="mt-3 text-slate-600">Đội ngũ chăm sóc khách hàng luôn hỗ trợ bạn 24/7.</p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-700">
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400"></span>
+            Chỉ cần nhập thông tin, chúng tôi sẽ gọi lại ngay
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400"></span>
+            Nhanh chóng — Tiện lợi — Hoàn toàn bảo mật
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400"></span>
+            Vui lòng đặt lịch trước để được phục vụ tốt nhất
+          </li>
+        </ul>
+        <p class="mt-6 text-sm text-slate-600">
+          Cần giải đáp, xin gọi
+          {
+            CONTACT.phones.map((phone, i) => (
+              <>
+                <a href={`tel:${phone}`} class="font-semibold text-brand-700 hover:underline">
+                  {" "}{CONTACT.phoneDisplay[i]}
+                </a>
+                {i === 0 && " hoặc"}
+              </>
+            ))
+          }
+        </p>
+      </div>
+      <BookingForm />
+    </div>
+  </section>
+</BaseLayout>

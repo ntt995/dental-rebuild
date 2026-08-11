@@ -1,0 +1,782 @@
+[
+ {
+  "file": "001_home.html",
+  "type": "home",
+  "slug": "home",
+  "words": 1141,
+  "sourceWords": 1418,
+  "coverage": 0.8046544428772919,
+  "imgs": 49,
+  "toc": 26
+ },
+ {
+  "file": "002_dich-vu_boc-rang-su.html",
+  "type": "services",
+  "slug": "boc-rang-su",
+  "words": 5509,
+  "sourceWords": 5558,
+  "coverage": 0.9911838790931989,
+  "imgs": 6,
+  "toc": 22
+ },
+ {
+  "file": "003_dich-vu_cao-voi-rang.html",
+  "type": "services",
+  "slug": "cao-voi-rang",
+  "words": 3949,
+  "sourceWords": 3972,
+  "coverage": 0.9942094662638469,
+  "imgs": 5,
+  "toc": 22
+ },
+ {
+  "file": "004_dich-vu_dan-su-veneer.html",
+  "type": "services",
+  "slug": "dan-su-veneer",
+  "words": 5304,
+  "sourceWords": 5329,
+  "coverage": 0.9953086883092512,
+  "imgs": 5,
+  "toc": 22
+ },
+ {
+  "file": "005_dich-vu_dich-vu-chua-cuoi-ho-loi.html",
+  "type": "services",
+  "slug": "dich-vu-chua-cuoi-ho-loi",
+  "words": 3527,
+  "sourceWords": 3563,
+  "coverage": 0.9898961549256244,
+  "imgs": 5,
+  "toc": 22
+ },
+ {
+  "file": "006_dich-vu_dieu-tri-tuy-rang.html",
+  "type": "services",
+  "slug": "dieu-tri-tuy-rang",
+  "words": 5189,
+  "sourceWords": 5217,
+  "coverage": 0.9946329308031435,
+  "imgs": 8,
+  "toc": 22
+ },
+ {
+  "file": "007_dich-vu_dieu-tri-viem-nha-chu.html",
+  "type": "services",
+  "slug": "dieu-tri-viem-nha-chu",
+  "words": 3234,
+  "sourceWords": 3250,
+  "coverage": 0.9950769230769231,
+  "imgs": 4,
+  "toc": 21
+ },
+ {
+  "file": "008_dich-vu_dieu-tri-viem-nuou.html",
+  "type": "services",
+  "slug": "dieu-tri-viem-nuou",
+  "words": 3246,
+  "sourceWords": 3262,
+  "coverage": 0.9950950337216432,
+  "imgs": 4,
+  "toc": 15
+ },
+ {
+  "file": "009_dich-vu_ham-thao-lap.html",
+  "type": "services",
+  "slug": "ham-thao-lap",
+  "words": 4564,
+  "sourceWords": 4585,
+  "coverage": 0.9954198473282443,
+  "imgs": 4,
+  "toc": 23
+ },
+ {
+  "file": "010_dich-vu_nha-khoa-tham-my.html",
+  "type": "services",
+  "slug": "nha-khoa-tham-my",
+  "words": 578,
+  "sourceWords": 589,
+  "coverage": 0.9813242784380306,
+  "imgs": 6,
+  "toc": 9
+ },
+ {
+  "file": "011_dich-vu_nha-khoa-tong-quat.html",
+  "type": "services",
+  "slug": "nha-khoa-tong-quat",
+  "words": 950,
+  "sourceWords": 958,
+  "coverage": 0.9916492693110647,
+  "imgs": 8,
+  "toc": 11
+ },
+ {
+  "file": "012_dich-vu_nho-rang-khon.html",
+  "type": "services",
+  "slug": "nho-rang-khon",
+  "words": 3519,
+  "sourceWords": 3547,
+  "coverage": 0.992106005074711,
+  "imgs": 5,
+  "toc": 18
+ },
+ {
+  "file": "013_dich-vu_nieng-rang.html",
+  "type": "services",
+  "slug": "nieng-rang",
+  "words": 805,
+  "sourceWords": 818,
+  "coverage": 0.9841075794621027,
+  "imgs": 4,
+  "toc": 7
+ },
+ {
+  "file": "014_dich-vu_nieng-rang-mac-cai.html",
+  "type": "services",
+  "slug": "nieng-rang-mac-cai",
+  "words": 4304,
+  "sourceWords": 4327,
+  "coverage": 0.99468453894153,
+  "imgs": 5,
+  "toc": 19
+ },
+ {
+  "file": "015_dich-vu_nieng-rang-trong-suot.html",
+  "type": "services",
+  "slug": "nieng-rang-trong-suot",
+  "words": 5014,
+  "sourceWords": 5044,
+  "coverage": 0.9940523394131642,
+  "imgs": 7,
+  "toc": 25
+ },
+ {
+  "file": "016_dich-vu_tay-trang-rang.html",
+  "type": "services",
+  "slug": "tay-trang-rang",
+  "words": 3300,
+  "sourceWords": 3314,
+  "coverage": 0.995775497887749,
+  "imgs": 6,
+  "toc": 17
+ },
+ {
+  "file": "017_dich-vu_tram-rang.html",
+  "type": "services",
+  "slug": "tram-rang",
+  "words": 3576,
+  "sourceWords": 3596,
+  "coverage": 0.9944382647385984,
+  "imgs": 8,
+  "toc": 19
+ },
+ {
+  "file": "018_dich-vu_tram-rang-inlay-onlay-overlay.html",
+  "type": "services",
+  "slug": "tram-rang-inlay-onlay-overlay",
+  "words": 3353,
+  "sourceWords": 3371,
+  "coverage": 0.994660338178582,
+  "imgs": 1,
+  "toc": 17
+ },
+ {
+  "file": "019_dich-vu_trong-rang-implant.html",
+  "type": "services",
+  "slug": "trong-rang-implant",
+  "words": 4238,
+  "sourceWords": 4266,
+  "coverage": 0.9934364744491326,
+  "imgs": 6,
+  "toc": 23
+ },
+ {
+  "file": "020_dich-vu_trong-rang-implant-toan-ham.html",
+  "type": "services",
+  "slug": "trong-rang-implant-toan-ham",
+  "words": 4243,
+  "sourceWords": 4261,
+  "coverage": 0.9957756395212392,
+  "imgs": 4,
+  "toc": 18
+ },
+ {
+  "file": "021_3-cach-chua-viem-tuy-rang-cho-phu-nu-mang-thai.html.html",
+  "type": "posts",
+  "slug": "3-cach-chua-viem-tuy-rang-cho-phu-nu-mang-thai",
+  "words": 1022,
+  "sourceWords": 1022,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 5
+ },
+ {
+  "file": "022_4-giai-doan-phat-trien-cua-sau-rang.html.html",
+  "type": "posts",
+  "slug": "4-giai-doan-phat-trien-cua-sau-rang",
+  "words": 1039,
+  "sourceWords": 1039,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 4
+ },
+ {
+  "file": "023_4-muc-do-cuoi-ho-loi-ma-cac-ban-can-biet.html.html",
+  "type": "posts",
+  "slug": "4-muc-do-cuoi-ho-loi-ma-cac-ban-can-biet",
+  "words": 1081,
+  "sourceWords": 1081,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 4
+ },
+ {
+  "file": "024_7-cach-chua-sau-rang-tai-nha-hieu-qua.html.html",
+  "type": "posts",
+  "slug": "7-cach-chua-sau-rang-tai-nha-hieu-qua",
+  "words": 1071,
+  "sourceWords": 1071,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 3
+ },
+ {
+  "file": "025_8-dau-hieu-ve-nhiem-trung-sau-khi-nho-rang-khon.html.html",
+  "type": "posts",
+  "slug": "8-dau-hieu-ve-nhiem-trung-sau-khi-nho-rang-khon",
+  "words": 1495,
+  "sourceWords": 1495,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 4
+ },
+ {
+  "file": "026_bac-si-nguyen-huu-nam-hoan-thanh-khoa-phau-thuat-nho-rang-khon-khong-can-thuoc-giam-dau.html.html",
+  "type": "posts",
+  "slug": "bac-si-nguyen-huu-nam-hoan-thanh-khoa-phau-thuat-nho-rang-khon-khong-can-thuoc-giam-dau",
+  "words": 1063,
+  "sourceWords": 1064,
+  "coverage": 0.9990601503759399,
+  "imgs": 1,
+  "toc": 5
+ },
+ {
+  "file": "027_bac-si-nguyen-huu-nam-nhan-chung-nhan-cua-essential-dental-seminars-eds.html.html",
+  "type": "posts",
+  "slug": "bac-si-nguyen-huu-nam-nhan-chung-nhan-cua-essential-dental-seminars-eds",
+  "words": 1325,
+  "sourceWords": 1326,
+  "coverage": 0.9992458521870287,
+  "imgs": 1,
+  "toc": 7
+ },
+ {
+  "file": "028_bac-si-nguyen-huu-nam-nhan-chung-nhan-tu-ibs-viet-nam.html.html",
+  "type": "posts",
+  "slug": "bac-si-nguyen-huu-nam-nhan-chung-nhan-tu-ibs-viet-nam",
+  "words": 1352,
+  "sourceWords": 1353,
+  "coverage": 0.9992609016999261,
+  "imgs": 1,
+  "toc": 7
+ },
+ {
+  "file": "029_bac-si-nguyen-huu-nam-nhan-chung-nhan-tu-zenyum.html.html",
+  "type": "posts",
+  "slug": "bac-si-nguyen-huu-nam-nhan-chung-nhan-tu-zenyum",
+  "words": 1180,
+  "sourceWords": 1181,
+  "coverage": 0.9991532599491956,
+  "imgs": 1,
+  "toc": 7
+ },
+ {
+  "file": "030_bac-si-nguyen-huu-nam-tham-du-hoi-thao-khoa-hoc-implant-megagen.html.html",
+  "type": "posts",
+  "slug": "bac-si-nguyen-huu-nam-tham-du-hoi-thao-khoa-hoc-implant-megagen",
+  "words": 1223,
+  "sourceWords": 1224,
+  "coverage": 0.9991830065359477,
+  "imgs": 1,
+  "toc": 6
+ },
+ {
+  "file": "031_bang-gia-dieu-tri-tuy-rang.html.html",
+  "type": "posts",
+  "slug": "bang-gia-dieu-tri-tuy-rang",
+  "words": 892,
+  "sourceWords": 892,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 6
+ },
+ {
+  "file": "032_bang-gia-nho-rang-khon-moi-nhat-2024.html.html",
+  "type": "posts",
+  "slug": "bang-gia-nho-rang-khon-moi-nhat-2024",
+  "words": 1124,
+  "sourceWords": 1124,
+  "coverage": 1,
+  "imgs": 3,
+  "toc": 4
+ },
+ {
+  "file": "033_bang-gia-rang-su-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "bang-gia-rang-su-moi-nhat",
+  "words": 757,
+  "sourceWords": 757,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 6
+ },
+ {
+  "file": "034_bang-gia-tram-rang-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "bang-gia-tram-rang-moi-nhat",
+  "words": 969,
+  "sourceWords": 969,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 6
+ },
+ {
+  "file": "035_cao-voi-rang-co-lam-trang-rang-hay-khong.html.html",
+  "type": "posts",
+  "slug": "cao-voi-rang-co-lam-trang-rang-hay-khong",
+  "words": 1362,
+  "sourceWords": 1362,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 4
+ },
+ {
+  "file": "036_chay-mau-chan-rang-va-6-luu-y-ban-can-biet.html.html",
+  "type": "posts",
+  "slug": "chay-mau-chan-rang-va-6-luu-y-ban-can-biet",
+  "words": 1036,
+  "sourceWords": 1036,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 6
+ },
+ {
+  "file": "037_chua-sau-rang-o-tre-em-nhu-the-nao.html.html",
+  "type": "posts",
+  "slug": "chua-sau-rang-o-tre-em-nhu-the-nao",
+  "words": 1220,
+  "sourceWords": 1220,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 4
+ },
+ {
+  "file": "038_co-nen-tram-rang-khon-hay-khong.html.html",
+  "type": "posts",
+  "slug": "co-nen-tram-rang-khon-hay-khong",
+  "words": 1011,
+  "sourceWords": 1011,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 5
+ },
+ {
+  "file": "039_cuoi-ho-loi-anh-huong-den-tuong-so.html.html",
+  "type": "posts",
+  "slug": "cuoi-ho-loi-anh-huong-den-tuong-so",
+  "words": 1131,
+  "sourceWords": 1131,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 3
+ },
+ {
+  "file": "040_dan-su-emax-danh-gia-chi-tiet-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "dan-su-emax-danh-gia-chi-tiet-moi-nhat",
+  "words": 2376,
+  "sourceWords": 2391,
+  "coverage": 0.9937264742785445,
+  "imgs": 5,
+  "toc": 11
+ },
+ {
+  "file": "041_dan-su-lisi-danh-gia-chi-tiet-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "dan-su-lisi-danh-gia-chi-tiet-moi-nhat",
+  "words": 1986,
+  "sourceWords": 1996,
+  "coverage": 0.9949899799599199,
+  "imgs": 4,
+  "toc": 10
+ },
+ {
+  "file": "042_dieu-tri-tuy-rang-xong-nen-an-gi.html.html",
+  "type": "posts",
+  "slug": "dieu-tri-tuy-rang-xong-nen-an-gi",
+  "words": 861,
+  "sourceWords": 861,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 5
+ },
+ {
+  "file": "043_khi-nao-thi-su-dung-thuoc-diet-tuy-rang.html.html",
+  "type": "posts",
+  "slug": "khi-nao-thi-su-dung-thuoc-diet-tuy-rang",
+  "words": 1809,
+  "sourceWords": 1809,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 5
+ },
+ {
+  "file": "044_moc-rang-khon-ham-tren-va-ham-duoi-nen-lam-gi.html.html",
+  "type": "posts",
+  "slug": "moc-rang-khon-ham-tren-va-ham-duoi-nen-lam-gi",
+  "words": 1982,
+  "sourceWords": 1982,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 8
+ },
+ {
+  "file": "045_moc-rang-khon-va-5-dau-hieu-ban-can-biet.html.html",
+  "type": "posts",
+  "slug": "moc-rang-khon-va-5-dau-hieu-ban-can-biet",
+  "words": 937,
+  "sourceWords": 937,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 3
+ },
+ {
+  "file": "046_nha-khoa-fami-nhan-chung-nhan-cua-tap-doan-3m.html.html",
+  "type": "posts",
+  "slug": "nha-khoa-saigon-nhan-chung-nhan-cua-tap-doan-3m",
+  "words": 1667,
+  "sourceWords": 1668,
+  "coverage": 0.999400479616307,
+  "imgs": 2,
+  "toc": 8
+ },
+ {
+  "file": "047_nha-khoa-fami-nhan-chung-nhan-tu-golbal-d-phan-phoi-tru-implant-chinh-hang.html.html",
+  "type": "posts",
+  "slug": "nha-khoa-saigon-nhan-chung-nhan-tu-golbal-d-phan-phoi-tru-implant-chinh-hang",
+  "words": 1316,
+  "sourceWords": 1317,
+  "coverage": 0.9992406985573272,
+  "imgs": 1,
+  "toc": 7
+ },
+ {
+  "file": "048_nha-khoa-fami-nhan-chung-nhan-tu-osstem-implant.html.html",
+  "type": "posts",
+  "slug": "nha-khoa-saigon-nhan-chung-nhan-tu-osstem-implant",
+  "words": 1413,
+  "sourceWords": 1414,
+  "coverage": 0.9992927864214993,
+  "imgs": 1,
+  "toc": 7
+ },
+ {
+  "file": "049_nha-khoa-fami-tham-du-hoi-nghi-khoa-hoc-ky-thuat-rang-ham-mat.html.html",
+  "type": "posts",
+  "slug": "nha-khoa-saigon-tham-du-hoi-nghi-khoa-hoc-ky-thuat-rang-ham-mat",
+  "words": 1313,
+  "sourceWords": 1314,
+  "coverage": 0.9992389649923896,
+  "imgs": 1,
+  "toc": 6
+ },
+ {
+  "file": "050_nho-rang-khon-ham-tren-co-kho-khong.html.html",
+  "type": "posts",
+  "slug": "nho-rang-khon-ham-tren-co-kho-khong",
+  "words": 942,
+  "sourceWords": 942,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 6
+ },
+ {
+  "file": "051_nho-rang-xong-nen-kieng-an-gi.html.html",
+  "type": "posts",
+  "slug": "nho-rang-xong-nen-kieng-an-gi",
+  "words": 2038,
+  "sourceWords": 2038,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 6
+ },
+ {
+  "file": "052_quy-trinh-boc-rang-su-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "quy-trinh-boc-rang-su-moi-nhat",
+  "words": 1166,
+  "sourceWords": 1166,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 3
+ },
+ {
+  "file": "053_quy-trinh-dieu-tri-tuy-rang.html.html",
+  "type": "posts",
+  "slug": "quy-trinh-dieu-tri-tuy-rang",
+  "words": 1841,
+  "sourceWords": 1841,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 6
+ },
+ {
+  "file": "054_quy-trinh-lay-cao-rang-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "quy-trinh-lay-cao-rang-moi-nhat",
+  "words": 1136,
+  "sourceWords": 1136,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 3
+ },
+ {
+  "file": "055_quy-trinh-nho-rang-khon-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "quy-trinh-nho-rang-khon-moi-nhat",
+  "words": 2063,
+  "sourceWords": 2063,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 8
+ },
+ {
+  "file": "056_quy-trinh-tram-rang-moi-nhat.html.html",
+  "type": "posts",
+  "slug": "quy-trinh-tram-rang-moi-nhat",
+  "words": 1318,
+  "sourceWords": 1318,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 6
+ },
+ {
+  "file": "057_rang-khenh-trong-tuong-so-va-phong-thuy.html.html",
+  "type": "posts",
+  "slug": "rang-khenh-trong-tuong-so-va-phong-thuy",
+  "words": 1675,
+  "sourceWords": 1675,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 5
+ },
+ {
+  "file": "058_rang-khon-bi-sau-va-2-cach-dieu-tri-triet-de.html.html",
+  "type": "posts",
+  "slug": "rang-khon-bi-sau-va-2-cach-dieu-tri-triet-de",
+  "words": 744,
+  "sourceWords": 744,
+  "coverage": 1,
+  "imgs": 2,
+  "toc": 5
+ },
+ {
+  "file": "059_rang-khon-moc-lech-45-do-co-nen-nho-hay-khong.html.html",
+  "type": "posts",
+  "slug": "rang-khon-moc-lech-45-do-co-nen-nho-hay-khong",
+  "words": 1195,
+  "sourceWords": 1195,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 5
+ },
+ {
+  "file": "060_rang-khon-moc-lech-90-do-va-nhung-dieu-can-luu-y-khi-nho.html.html",
+  "type": "posts",
+  "slug": "rang-khon-moc-lech-90-do-va-nhung-dieu-can-luu-y-khi-nho",
+  "words": 1426,
+  "sourceWords": 1426,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 5
+ },
+ {
+  "file": "061_rang-su-cercon-chi-tiet-uu-nhuoc-diem.html.html",
+  "type": "posts",
+  "slug": "rang-su-cercon-chi-tiet-uu-nhuoc-diem",
+  "words": 2194,
+  "sourceWords": 2210,
+  "coverage": 0.9927601809954751,
+  "imgs": 5,
+  "toc": 11
+ },
+ {
+  "file": "062_rang-su-ddbio-danh-gia-chi-tiet-bang-gia.html.html",
+  "type": "posts",
+  "slug": "rang-su-ddbio-danh-gia-chi-tiet-bang-gia",
+  "words": 2007,
+  "sourceWords": 2023,
+  "coverage": 0.9920909540286703,
+  "imgs": 4,
+  "toc": 10
+ },
+ {
+  "file": "063_rang-su-lava-danh-gia-chi-tiet-bang-gia.html.html",
+  "type": "posts",
+  "slug": "rang-su-lava-danh-gia-chi-tiet-bang-gia",
+  "words": 2047,
+  "sourceWords": 2058,
+  "coverage": 0.9946550048590865,
+  "imgs": 4,
+  "toc": 9
+ },
+ {
+  "file": "064_rang-su-orodent-danh-gia-chi-tiet.html.html",
+  "type": "posts",
+  "slug": "rang-su-orodent-danh-gia-chi-tiet",
+  "words": 2064,
+  "sourceWords": 2076,
+  "coverage": 0.9942196531791907,
+  "imgs": 4,
+  "toc": 10
+ },
+ {
+  "file": "065_sau-rang-gay-hoi-mieng-va-4-cach-dieu-tri.html.html",
+  "type": "posts",
+  "slug": "sau-rang-gay-hoi-mieng-va-4-cach-dieu-tri",
+  "words": 1069,
+  "sourceWords": 1069,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 3
+ },
+ {
+  "file": "066_tru-implant-hiossen-danh-gia-chi-tiet.html.html",
+  "type": "posts",
+  "slug": "tru-implant-hiossen-danh-gia-chi-tiet",
+  "words": 2093,
+  "sourceWords": 2102,
+  "coverage": 0.9957183634633682,
+  "imgs": 4,
+  "toc": 10
+ },
+ {
+  "file": "067_tru-implant-osstem-danh-gia-chi-tiet.html.html",
+  "type": "posts",
+  "slug": "tru-implant-osstem-danh-gia-chi-tiet",
+  "words": 1886,
+  "sourceWords": 1895,
+  "coverage": 0.9952506596306069,
+  "imgs": 3,
+  "toc": 9
+ },
+ {
+  "file": "068_tru-implant-straumann-danh-gia-chi-tiet.html.html",
+  "type": "posts",
+  "slug": "tru-implant-straumann-danh-gia-chi-tiet",
+  "words": 2280,
+  "sourceWords": 2289,
+  "coverage": 0.9960681520314548,
+  "imgs": 4,
+  "toc": 9
+ },
+ {
+  "file": "069_uu-dai-lam-rang-chao-xuan-binh-ngo-2026.html.html",
+  "type": "posts",
+  "slug": "uu-dai-lam-rang-chao-xuan-binh-ngo-2026",
+  "words": 315,
+  "sourceWords": 315,
+  "coverage": 1,
+  "imgs": 1,
+  "toc": 0
+ },
+ {
+  "file": "070_category_kien-thuc-nha-khoa.html",
+  "type": "categories",
+  "slug": "kien-thuc-nha-khoa",
+  "words": 0,
+  "sourceWords": 0,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 0
+ },
+ {
+  "file": "071_category_thanh-tich.html",
+  "type": "categories",
+  "slug": "thanh-tich",
+  "words": 0,
+  "sourceWords": 0,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 0
+ },
+ {
+  "file": "072_category_tin-tuc-su-kien.html",
+  "type": "categories",
+  "slug": "tin-tuc-su-kien",
+  "words": 0,
+  "sourceWords": 0,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 0
+ },
+ {
+  "file": "073_bac-si-nguyen-huu-nam.html",
+  "type": "pages",
+  "slug": "bac-si-nguyen-huu-nam",
+  "words": 173,
+  "sourceWords": 286,
+  "coverage": 0.6048951048951049,
+  "imgs": 0,
+  "toc": 2
+ },
+ {
+  "file": "074_bang-gia-nha-khoa.html",
+  "type": "pages",
+  "slug": "bang-gia-nha-khoa",
+  "words": 566,
+  "sourceWords": 566,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 12
+ },
+ {
+  "file": "075_chinh-sach-bao-mat.html",
+  "type": "pages",
+  "slug": "chinh-sach-bao-mat",
+  "words": 824,
+  "sourceWords": 824,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 6
+ },
+ {
+  "file": "076_dat-lich-kham.html",
+  "type": "pages",
+  "slug": "dat-lich-kham",
+  "words": 37,
+  "sourceWords": 37,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 0
+ },
+ {
+  "file": "077_gioi-thieu-nha-khoa-fami.html",
+  "type": "pages",
+  "slug": "gioi-thieu-nha-khoa-saigon",
+  "words": 510,
+  "sourceWords": 515,
+  "coverage": 0.9902912621359223,
+  "imgs": 1,
+  "toc": 2
+ },
+ {
+  "file": "078_lien-he-nha-khoa-fami.html",
+  "type": "pages",
+  "slug": "lien-he-nha-khoa-saigon",
+  "words": 21,
+  "sourceWords": 21,
+  "coverage": 1,
+  "imgs": 0,
+  "toc": 1
+ }
+]

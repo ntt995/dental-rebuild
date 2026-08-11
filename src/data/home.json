@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "eyebrow": "Nha khoa chuẩn y khoa tại TP. HCM",
+    "title": "Chăm sóc răng miệng và nụ cười cho mọi nhà",
+    "lead": "Nha khoa Saigon tự hào là một trong những nha khoa chuẩn y khoa, uy tín. Đội ngũ bác sĩ chuyên môn cao cùng trang thiết bị hiện đại mang đến trải nghiệm nhẹ nhàng, thoải mái và kết quả nụ cười khỏe mạnh, rạng rỡ.",
+    "image": "/images/202509-nha-khoa-saigon-nha-khoa-uy-tin-hcm.webp"
+  },
+  "about": {
+    "image": "/images/202509-gioi-thieu-nha-khoa-saigon-01-01.webp",
+    "gallery": [
+      "/images/202509-chuan-doan-benh-ly-nha-khoa-saigon.webp",
+      "/images/202509-tham-kham-nha-khoa-saigon.webp",
+      "/images/202509-khach-hang-hai-long-nha-khoa-saigon.webp"
+    ]
+  },
+  "vision": {
+    "title": "Tầm nhìn",
+    "body": "Trở thành Nha Khoa uy tín hàng đầu tại Thành Phố Hồ Chí Minh, nơi mọi gia đình đều tin tưởng gửi gắm nụ cười và sức khỏe răng miệng, góp phần nâng cao chất lượng cuộc sống và vẻ đẹp cho cộng đồng."
+  },
+  "mission": {
+    "title": "Sứ mệnh",
+    "body": "Mang đến dịch vụ chăm sóc răng miệng toàn diện, an toàn và hiện đại. Đồng hành cùng người dân trên hành trình xây dựng nụ cười khỏe đẹp, tự tin. Không ngừng đổi mới, phát triển và mở rộng để đáp ứng nhu cầu của khách hàng."
+  },
+  "benefits": {
+    "title": "Quyền lợi khách hàng tại Nha khoa Saigon",
+    "lead": "Không chỉ là điều trị, trải nghiệm tại Nha khoa Saigon còn là một hành trình chăm sóc trọn vẹn với những quyền lợi đặc biệt.",
+    "items": [
+      { "icon": "doctor", "text": "Được thăm khám, tư vấn, điều trị với bác sĩ chuyên khoa" },
+      { "icon": "hands", "text": "Được tư vấn áp dụng các ưu đãi tiết kiệm nhất, tối ưu nhất" },
+      { "icon": "chair", "text": "Được trải nghiệm các thiết bị, máy móc, công nghệ nha khoa hiện đại" },
+      { "icon": "service", "text": "Được hướng dẫn, hỗ trợ tận tình các bước trước, trong và sau khi điều trị" },
+      { "icon": "connect", "text": "Được sử dụng tất cả các tiện nghi tại phòng khám" },
+      { "icon": "card", "text": "Được hỗ trợ các phương thức thanh toán phù hợp với khả năng tài chính" }
+    ]
+  },
+  "doctor": {
+    "name": "Bác sĩ Nguyễn Hữu Nam",
+    "href": "/bac-si-nguyen-huu-nam",
+    "role": "Phụ trách chuyên môn — Chuyên khoa Phục hình thẩm mỹ và chỉnh nha",
+    "image": "/images/202509-bac-si-nguyen-huu-nam.webp",
+    "points": [
+      "Hơn 10 năm kinh nghiệm thực tiễn, chuyên khoa Phục hình thẩm mỹ và chỉnh nha.",
+      "Tốt nghiệp Đại học Y Hà Nội hệ chính quy, chuyên ngành Bác sĩ Răng – Hàm – Mặt (2013).",
+      "Đã thực hiện thành công hơn 1000 ca tiểu phẫu và 100 ca phẫu thuật viêm nha chu, chữa hô, tiểu phẫu đường cười.",
+      "Chứng chỉ hành nghề số: 011567/HD-CCHN."
+    ]
+  },
+  "stats": [
+    { "value": "5000+", "label": "Khách hàng tin yêu lựa chọn" },
+    { "value": "500+", "label": "Khách hàng chỉnh nha" },
+    { "value": "800+", "label": "Khách hàng thẩm mỹ răng sứ" },
+    { "value": "300+", "label": "Khách hàng trồng răng Implant" }
+  ],
+  "partners": {
+    "title": "Đối tác vật liệu nha khoa chính hãng",
+    "lead": "Nha Khoa Saigon tự hào là đối tác của các đơn vị cung cấp vật liệu nha khoa chính hãng trong và ngoài nước.",
+    "items": ["Osstem", "3M", "Invisalign", "DMG", "Emax", "Straumann", "Tekka", "Vincismile"]
+  },
+  "insurance": {
+    "title": "Hỗ trợ bảo hiểm tại Nha khoa Saigon",
+    "lead": "Nha khoa chấp nhận bảo lãnh viện phí của các công ty bảo hiểm hoặc xuất hoá đơn VAT để quý khách làm thủ tục thanh toán bảo hiểm.",
+    "items": ["PTI", "Bảo Long", "VNI", "Hùng Vương", "PJICO", "PVI"]
+  },
+  "testimonials": {
+    "title": "Khách hàng nói gì về Nha Khoa Saigon",
+    "lead": "Những đánh giá của khách hàng là câu trả lời rõ nét nhất về sự hài lòng trong trải nghiệm dịch vụ.",
+    "items": [
+      {
+        "name": "K NeO",
+        "rating": 5,
+        "text": "Nha khoa dễ thương, thân thiện, nhiệt tình, chu đáo, tận tâm. Sợ nhất làm răng mà ở đây chữa lành quá nên cũng yên tâm đến làm liên tục, nhổ răng rút tuỷ đều ân cần hỏi han. Hơn một năm không ghé vẫn nhớ mình bị rối loạn lo âu để đối xử nhẹ nhàng hơn."
+      },
+      {
+        "name": "Phụng Nguyễn",
+        "rating": 5,
+        "text": "Nha khoa sạch sẽ, chuyên nghiệp. Các bạn lễ tân và tư vấn viên rất nhiệt tình, hỗ trợ hết mình từ tư vấn, nhắc hẹn và hỏi thăm thường xuyên. Mình đến nhổ răng khôn và điều trị tuỷ, các bác làm rất nhẹ nhàng, về trộm vía không sưng đau gì cả."
+      },
+      {
+        "name": "Susabi黄",
+        "rating": 5,
+        "text": "Lần đầu đi nhổ răng khôn ở đây là đúng đắn ạ, mọi người và bác sĩ tư vấn rất nhiệt tình, chỉ đúng vấn đề không lan man, được chăm sóc chu đáo, nhổ răng rất êm và không đau."
+      },
+      {
+        "name": "Elizabeth",
+        "rating": 5,
+        "text": "Dịch vụ thật tuyệt vời! Tôi đến từ Úc để làm răng nhưng thời gian có hạn và họ rất nhiệt tình, chuyên nghiệp và nhanh chóng đưa ra kế hoạch điều trị. Bác sĩ rất tỉ mỉ và đảm bảo mọi thứ diễn ra hoàn hảo."
+      }
+    ],
+    "googleReviews": "Xem hơn 1200 đánh giá trên Google"
+  }
+}

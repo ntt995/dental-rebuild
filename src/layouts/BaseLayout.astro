@@ -1,0 +1,96 @@
+---
+import "@fontsource/questrial/400.css";
+import "@fontsource/lexend/400.css";
+import "@fontsource/lexend/500.css";
+import "@fontsource/lexend/600.css";
+import "../styles/global.css";
+
+import Footer from "../components/Footer.astro";
+import FloatingContact from "../components/FloatingContact.astro";
+import Header from "../components/Header.astro";
+import { SITE } from "../consts";
+import { organizationSchema } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description?: string | null;
+  image?: string | null;
+  /** Canonical path, e.g. `/dich-vu/nieng-rang`. Defaults to the current URL. */
+  path?: string;
+  type?: "website" | "article";
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+  /** Extra JSON-LD nodes merged into the page graph. */
+  schema?: unknown[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  path,
+  type = "website",
+  publishedAt,
+  updatedAt,
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
+const canonicalPath = path ?? Astro.url.pathname;
+const canonical = new URL(canonicalPath, SITE.origin).href;
+const ogImage = new URL(
+  image ?? "/images/202509-nha-khoa-saigon-nha-khoa-uy-tin-hcm.webp",
+  SITE.origin,
+).href;
+const metaDescription = description ?? SITE.tagline;
+
+const graph = [organizationSchema(), ...schema];
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+    {updatedAt && <meta property="article:modified_time" content={updatedAt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap_index.xml" />
+    <meta name="theme-color" content="#2997aa" />
+
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}
+    />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Bỏ qua điều hướng
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingContact />
+  </body>
+</html>

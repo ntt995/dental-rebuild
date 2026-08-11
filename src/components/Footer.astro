@@ -1,0 +1,107 @@
+---
+import { CONTACT, LEGAL, NAV, SITE } from "../consts";
+
+const serviceGroups = NAV.filter((item) => item.children?.length);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-7xl px-4 py-14 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-500 font-display text-xl text-white">
+            {SITE.short.charAt(0)}
+          </span>
+          <span class="font-display text-xl text-ink">{SITE.name.toUpperCase()}</span>
+        </div>
+        <address class="mt-5 space-y-3 text-sm not-italic text-slate-600">
+          <p>{CONTACT.addressLine}</p>
+          <p>
+            {
+              CONTACT.phones.map((phone, i) => (
+                <>
+                  <a href={`tel:${phone}`} class="font-medium text-brand-700 hover:underline">
+                    {CONTACT.phoneDisplay[i]}
+                  </a>
+                  {i < CONTACT.phones.length - 1 && <span class="px-1.5 text-slate-300">·</span>}
+                </>
+              ))
+            }
+          </p>
+          <p>
+            <a href={`mailto:${CONTACT.email}`} class="hover:underline">{CONTACT.email}</a>
+          </p>
+        </address>
+        <div class="mt-5 flex gap-2">
+          <a
+            href={CONTACT.facebook}
+            rel="noopener noreferrer"
+            target="_blank"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:border-brand-300 hover:text-brand-700"
+          >
+            Facebook
+          </a>
+          <a
+            href={CONTACT.zalo}
+            rel="noopener noreferrer"
+            target="_blank"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:border-brand-300 hover:text-brand-700"
+          >
+            Zalo
+          </a>
+          <a
+            href={CONTACT.mapUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:border-brand-300 hover:text-brand-700"
+          >
+            Chỉ đường
+          </a>
+        </div>
+      </div>
+
+      {/* Four service groups plus the info column: three per row stays even. */}
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          serviceGroups.map((group) => (
+            <div>
+              <h2 class="font-display text-sm uppercase tracking-wide text-ink">
+                <a href={group.href} class="hover:text-brand-700">
+                  {group.label}
+                </a>
+              </h2>
+              <ul class="mt-3 space-y-2">
+                {group.children!.map((child) => (
+                  <li>
+                    <a href={child.href} class="text-sm text-slate-600 hover:text-brand-700">
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div>
+          <h2 class="font-display text-sm uppercase tracking-wide text-ink">Thông tin</h2>
+          <ul class="mt-3 space-y-2">
+            <li><a href="/gioi-thieu-nha-khoa-saigon" class="text-sm text-slate-600 hover:text-brand-700">Giới thiệu</a></li>
+            <li><a href="/bac-si-nguyen-huu-nam" class="text-sm text-slate-600 hover:text-brand-700">Đội ngũ bác sĩ</a></li>
+            <li><a href="/bang-gia-nha-khoa" class="text-sm text-slate-600 hover:text-brand-700">Bảng giá</a></li>
+            <li><a href="/category/kien-thuc-nha-khoa" class="text-sm text-slate-600 hover:text-brand-700">Kiến thức nha khoa</a></li>
+            <li><a href="/category/tin-tuc-su-kien" class="text-sm text-slate-600 hover:text-brand-700">Tin tức sự kiện</a></li>
+            <li><a href="/chinh-sach-bao-mat" class="text-sm text-slate-600 hover:text-brand-700">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 space-y-1 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500">
+      <p>Website {SITE.domain} thuộc sở hữu của {SITE.legalName}</p>
+      <p>{LEGAL.business}</p>
+      <p>{LEGAL.license}</p>
+      <p class="pt-3">© {year} {SITE.name} — {SITE.tagline}</p>
+    </div>
+  </div>
+</footer>

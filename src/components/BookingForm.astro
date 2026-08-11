@@ -1,0 +1,188 @@
+---
+import { CONTACT } from "../consts";
+
+interface Props {
+  /** Pre-selects the service dropdown, e.g. from a service page. */
+  service?: string;
+  compact?: boolean;
+}
+
+const { service, compact = false } = Astro.props;
+
+const services = [
+  "Thăm khám",
+  "Cạo vôi răng",
+  "Trồng răng implant",
+  "Làm răng sứ",
+  "Niềng răng",
+  "Nhổ răng khôn",
+  "Điều trị khác...",
+];
+---
+
+<form
+  class="booking-form space-y-4"
+  data-endpoint={import.meta.env.PUBLIC_BOOKING_ENDPOINT ?? ""}
+  novalidate
+>
+  {/* Honeypot: bots fill hidden fields, humans never see them. */}
+  <div class="absolute left-[-9999px]" aria-hidden="true">
+    <label>
+      Website
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <div class:list={["grid gap-4", compact ? "" : "sm:grid-cols-2"]}>
+    <div>
+      <label for="bf-name" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Họ và tên <span class="text-red-500">*</span>
+      </label>
+      <input
+        id="bf-name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Nguyễn Văn A"
+        class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+      />
+    </div>
+    <div>
+      <label for="bf-phone" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Số điện thoại <span class="text-red-500">*</span>
+      </label>
+      <input
+        id="bf-phone"
+        name="phone"
+        type="tel"
+        required
+        inputmode="tel"
+        autocomplete="tel"
+        pattern="(0|\+84)[0-9\s.]{8,13}"
+        placeholder="0912 345 678"
+        class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+      />
+    </div>
+  </div>
+
+  <div class:list={["grid gap-4", compact ? "" : "sm:grid-cols-2"]}>
+    <div>
+      <label for="bf-service" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Dịch vụ cần hỗ trợ
+      </label>
+      <select
+        id="bf-service"
+        name="service"
+        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+      >
+        {
+          services.map((option) => (
+            <option value={option} selected={service === option}>
+              {option}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+    <div>
+      <label for="bf-datetime" class="mb-1.5 block text-sm font-medium text-slate-700">
+        Thời gian mong muốn
+      </label>
+      <input
+        id="bf-datetime"
+        name="datetime"
+        type="datetime-local"
+        class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="bf-note" class="mb-1.5 block text-sm font-medium text-slate-700">Ghi chú</label>
+    <textarea
+      id="bf-note"
+      name="note"
+      rows="3"
+      placeholder="Tình trạng răng miệng hoặc câu hỏi của bạn"
+      class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+    ></textarea>
+  </div>
+
+  <label class="flex items-start gap-2.5 text-sm text-slate-600">
+    <input
+      type="checkbox"
+      name="consent"
+      required
+      class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+    />
+    <span>Tôi xác nhận thông tin trên là chính xác và đồng ý được liên hệ lại.</span>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <button
+      type="submit"
+      class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
+    >
+      Gửi yêu cầu đặt lịch
+    </button>
+    <a
+      href={`tel:${CONTACT.phones[0]}`}
+      class="text-sm font-medium text-brand-700 hover:underline"
+    >
+      Hoặc gọi ngay {CONTACT.phoneDisplay[0]}
+    </a>
+  </div>
+
+  <p class="form-status hidden rounded-lg px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const PHONE = "0789334848";
+
+  document.querySelectorAll<HTMLFormElement>("form.booking-form").forEach((form) => {
+    const status = form.querySelector<HTMLParagraphElement>(".form-status");
+    const submit = form.querySelector<HTMLButtonElement>("button[type=submit]");
+
+    const show = (message: string, ok: boolean) => {
+      if (!status) return;
+      status.textContent = message;
+      status.className = `form-status rounded-lg px-4 py-3 text-sm ${
+        ok ? "bg-brand-50 text-brand-800" : "bg-red-50 text-red-700"
+      }`;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.website) return; // honeypot tripped
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        show(
+          `Form chưa được nối với backend. Vui lòng gọi ${PHONE} để đặt lịch ngay.`,
+          false,
+        );
+        return;
+      }
+
+      submit?.setAttribute("disabled", "true");
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, submittedAt: new Date().toISOString() }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show("Đã gửi yêu cầu. Nha khoa sẽ gọi lại cho bạn trong thời gian sớm nhất.", true);
+      } catch {
+        show(`Gửi không thành công. Vui lòng gọi ${PHONE} để được hỗ trợ ngay.`, false);
+      } finally {
+        submit?.removeAttribute("disabled");
+      }
+    });
+  });
+</script>

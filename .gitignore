@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.screenshots/
+
+# HTML snapshot of the source site: large, regenerable with `npm run crawl`.
+_source/pages/
+
+# Downloaded and re-encoded images, regenerable with `npm run migrate:images`.
+public/images/
+
+.env
+.env.*
+!.env.example
+.DS_Store

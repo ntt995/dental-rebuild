@@ -1,0 +1,132 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import BookingForm from "./BookingForm.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import RichText from "./RichText.astro";
+import TableOfContents from "./TableOfContents.astro";
+import { CONTACT } from "../consts";
+
+interface Props {
+  page: CollectionEntry<"pages">;
+}
+
+const { page } = Astro.props;
+const data = page.data;
+
+/** These two were mostly form and map on the original, so they get components. */
+const showBooking = data.slug === "dat-lich-kham";
+const showContact = data.slug === "lien-he-nha-khoa-saigon";
+const hasProse = data.wordCount > 60;
+---
+
+<div class="border-b border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-7xl px-4 py-4 lg:px-8">
+    <Breadcrumbs items={[{ name: data.title }]} />
+  </div>
+</div>
+
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-8 lg:py-14">
+  <header class="max-w-3xl">
+    <h1 class="text-3xl leading-tight text-ink sm:text-4xl">{data.title}</h1>
+    {/* Pages with prose repeat this as their opening paragraph. */}
+    {!hasProse && data.description && (
+      <p class="mt-4 text-lg leading-relaxed text-slate-600">{data.description}</p>
+    )}
+  </header>
+
+  {
+    showBooking && (
+      <div class="mt-10 grid gap-10 rounded-2xl border border-slate-200 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="text-2xl text-ink">Đội ngũ CSKH hỗ trợ 24/7</h2>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
+              Chỉ cần nhập thông tin, chúng tôi sẽ gọi lại ngay
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
+              Nhanh chóng — Tiện lợi — Hoàn toàn bảo mật
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
+              Vui lòng đặt lịch trước để được phục vụ và chăm sóc tốt nhất
+            </li>
+          </ul>
+          <p class="mt-6 text-sm text-slate-600">{CONTACT.addressLine}</p>
+          <p class="mt-2 text-sm text-slate-600">
+            Hotline:{" "}
+            <a href={`tel:${CONTACT.phones[0]}`} class="font-semibold text-brand-700 hover:underline">
+              {CONTACT.phoneDisplay[0]}
+            </a>
+          </p>
+        </div>
+        <BookingForm />
+      </div>
+    )
+  }
+
+  {
+    showContact && (
+      <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="text-2xl text-ink">Thông tin liên hệ</h2>
+          <dl class="mt-6 space-y-4 text-sm">
+            <div>
+              <dt class="font-medium text-slate-500">Địa chỉ</dt>
+              <dd class="mt-1 text-slate-800">{CONTACT.addressLine}</dd>
+            </div>
+            <div>
+              <dt class="font-medium text-slate-500">Điện thoại</dt>
+              <dd class="mt-1 space-x-3 text-slate-800">
+                {CONTACT.phones.map((phone, i) => (
+                  <a href={`tel:${phone}`} class="font-semibold text-brand-700 hover:underline">
+                    {CONTACT.phoneDisplay[i]}
+                  </a>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-medium text-slate-500">Email</dt>
+              <dd class="mt-1 text-slate-800">
+                <a href={`mailto:${CONTACT.email}`} class="hover:underline">
+                  {CONTACT.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-medium text-slate-500">Giờ làm việc</dt>
+              <dd class="mt-1 text-slate-800">Thứ 2 — Chủ nhật, 08:00 — 20:00</dd>
+            </div>
+          </dl>
+          <a
+            href={CONTACT.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex rounded-lg border border-brand-300 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+          >
+            Xem chỉ đường
+          </a>
+        </div>
+        <BookingForm compact />
+      </div>
+    )
+  }
+
+  {
+    hasProse && (
+      <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        {/* min-w-0 keeps wide pricing tables from stretching the column. */}
+        <div class="min-w-0">
+          <RichText html={data.html} />
+        </div>
+        {data.toc.length > 2 && (
+          <aside class="lg:sticky lg:top-24 lg:self-start">
+            <TableOfContents items={data.toc} title="Nội dung" />
+          </aside>
+        )}
+      </div>
+    )
+  }
+</section>

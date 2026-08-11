@@ -1,0 +1,926 @@
+{
+ "/images/202509-ic-dentist-chair-1.webp": {
+  "width": 37,
+  "height": 38
+ },
+ "/images/202509-ic-doctor-1.webp": {
+  "width": 37,
+  "height": 38
+ },
+ "/images/202509-ic-hands-1.webp": {
+  "width": 36,
+  "height": 36
+ },
+ "/images/202509-ic-credit-card-1.webp": {
+  "width": 37,
+  "height": 38
+ },
+ "/images/202509-ic-connect-1.webp": {
+  "width": 37,
+  "height": 38
+ },
+ "/images/202509-ic-service-1.webp": {
+  "width": 37,
+  "height": 38
+ },
+ "/images/202509-chuan-doan-benh-ly-nha-khoa-fami.webp": {
+  "width": 636,
+  "height": 922
+ },
+ "/images/202509-khach-hang-hai-long-nha-khoa-fami.webp": {
+  "width": 637,
+  "height": 922
+ },
+ "/images/202509-tham-kham-nha-khoa-fami.webp": {
+  "width": 1342,
+  "height": 921
+ },
+ "/images/202509-gioi-thieu-nha-khoa-fami-01-01.webp": {
+  "width": 900,
+  "height": 900
+ },
+ "/images/202509-nha-khoa-fami-nha-khoa-uy-tin-hcm.webp": {
+  "width": 1600,
+  "height": 592
+ },
+ "/images/202509-gioi-thieu-nha-khoa-fami.webp": {
+  "width": 1600,
+  "height": 1066
+ },
+ "/images/202509-dich-vu-trong-rang-implant.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-nieng-rang.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-ham-thao-lap.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-dieu-tri-viem-nuou.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-cao-voi-rang.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-dieu-tri-tuy.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-tram-rang.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-nho-rang-khon.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-megagen.webp": {
+  "width": 850,
+  "height": 537
+ },
+ "/images/202509-dich-vu-dan-su-veneer.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-chua-cuoi-ho-loi.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-tay-trang-rang.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dich-vu-boc-rang-su.webp": {
+  "width": 1355,
+  "height": 1772
+ },
+ "/images/202509-dai-hoc-y-hcm.webp": {
+  "width": 843,
+  "height": 559
+ },
+ "/images/202509-eds.webp": {
+  "width": 783,
+  "height": 524
+ },
+ "/images/202509-nho-rang-khong-can-thuoc-giam-dau.webp": {
+  "width": 848,
+  "height": 584
+ },
+ "/images/202509-ibs.webp": {
+  "width": 843,
+  "height": 578
+ },
+ "/images/202509-zennyum.webp": {
+  "width": 765,
+  "height": 546
+ },
+ "/images/202509-osstem-1.webp": {
+  "width": 691,
+  "height": 361
+ },
+ "/images/202509-3m.webp": {
+  "width": 690,
+  "height": 361
+ },
+ "/images/202509-dmg.webp": {
+  "width": 691,
+  "height": 361
+ },
+ "/images/202509-invisalign.webp": {
+  "width": 690,
+  "height": 361
+ },
+ "/images/202509-bac-si-nguyen-huu-nam.webp": {
+  "width": 1100,
+  "height": 1256
+ },
+ "/images/202509-emax.webp": {
+  "width": 690,
+  "height": 361
+ },
+ "/images/202509-straumann.webp": {
+  "width": 691,
+  "height": 361
+ },
+ "/images/202509-pti.webp": {
+  "width": 331,
+  "height": 173
+ },
+ "/images/202509-vincismile.webp": {
+  "width": 691,
+  "height": 361
+ },
+ "/images/202509-tekka.webp": {
+  "width": 690,
+  "height": 361
+ },
+ "/images/202509-vni.webp": {
+  "width": 331,
+  "height": 173
+ },
+ "/images/202509-baolong.webp": {
+  "width": 331,
+  "height": 173
+ },
+ "/images/202509-bhv.webp": {
+  "width": 331,
+  "height": 173
+ },
+ "/images/202509-pijco.webp": {
+  "width": 331,
+  "height": 173
+ },
+ "/images/202509-pvi.webp": {
+  "width": 331,
+  "height": 173
+ },
+ "/images/202307-testimonial-skip-01.webp": {
+  "width": 32,
+  "height": 32
+ },
+ "/images/202307-testimonial-skip-03.webp": {
+  "width": 32,
+  "height": 32
+ },
+ "/images/202307-testimonial-skip-02.webp": {
+  "width": 32,
+  "height": 32
+ },
+ "/images/202307-testimonial-skip-04.webp": {
+  "width": 32,
+  "height": 32
+ },
+ "/images/202509-Nha-Khoa-Fami-va-nhung-con-so-noi-bat.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202404-cac-muc-do-cua-sau-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-cac-giai-doan-cua-sau-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Cac-muc-do-cuoi-ho-loi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-viem-tuy-rang-co-anh-huong-thai-nhi-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-Chua-viem-tuy-rang-cho-ba-bau-tai-nha.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-luu-y-khi-chua-sau-rang-tai-nha.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Cuoi-ho-loi-la-gi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-nhan-biet-nhiem-trung-sau-khi-nho-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-nrk-banner-post.webp": {
+  "width": 500,
+  "height": 122
+ },
+ "/images/202404-meo-chua-sau-rang-tai-nha.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Cac-loai-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-nhiem-trung-sau-khi-nho-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Fami-1303.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202403-Fami-1903.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202403-Bang-gia-tram-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Bang-gia-boc-rang-su.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Bang-gia-dieu-tri-tuy-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Bang-gia-nho-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-luu-y-ve-cao-voi-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-chay-mau-chan-rang-can-luu-y-gi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-cao-voi-rang-co-lam-trang-rang-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-chay-mau-chan-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-dau-hieu-nhan-biet-sau-rang-o-tre-em.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-chua-sau-rang-o-tre-em.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-cao-voi-rang-ton-thoi-gian-bao-lau.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-khach-hang-dan-su-emax-1.webp": {
+  "width": 684,
+  "height": 640
+ },
+ "/images/202403-cuoi-ho-loi-o-nam-gioi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-cuoi-ho-loi-o-nu-gioi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-khach-hang-dan-su-emax.webp": {
+  "width": 673,
+  "height": 673
+ },
+ "/images/202404-quy-trinh-tram-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-chi-tiet-mat-dan-su-emax.webp": {
+  "width": 1241,
+  "height": 1755
+ },
+ "/images/202509-mau-rang-su-emax.webp": {
+  "width": 1080,
+  "height": 1080
+ },
+ "/images/202403-cuoi-ho-loi-anh-huong-tuong-so.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-tram-rang-khon-hay-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-mat-dan-su-lisi.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-cac-bo-mau-cua-dan-su-lisi.webp": {
+  "width": 1200,
+  "height": 1200
+ },
+ "/images/202509-Mau-rang-su-lava.webp": {
+  "width": 1080,
+  "height": 1080
+ },
+ "/images/202509-ai-nen-boc-rang-su-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-dan-su-lisi-can-rang.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ai-khong-nen-boc-rang-su-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-Mau-rang-su-cercon.webp": {
+  "width": 1080,
+  "height": 1080
+ },
+ "/images/202509-cap-do-cua-cao-rang-voi-rang.webp": {
+  "width": 667,
+  "height": 285
+ },
+ "/images/202509-Mau-rang-su-orodent.webp": {
+  "width": 1080,
+  "height": 1080
+ },
+ "/images/202509-voi-rang-la-gi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-cao-voi-rang-co-dau-khong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-dan-su-veneer-co-tot-khong.webp": {
+  "width": 383,
+  "height": 391
+ },
+ "/images/202509-cao-voi-rang-co-lam-thua-rang-khong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-cao-voi-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-mat-su-veneer-la-gi.webp": {
+  "width": 376,
+  "height": 377
+ },
+ "/images/202509-dan-su-veneer-lisi-press.webp": {
+  "width": 800,
+  "height": 800
+ },
+ "/images/202509-dan-su-veneer-lisi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-dan-su-veneer-emax-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang-chua-cuoi-ho-loi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-chua-cuoi-ho-loi-bang-laser.webp": {
+  "width": 1600,
+  "height": 1601
+ },
+ "/images/202509-tiem-botox-filler-chua-cuoi-ho-loi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-fami-090825.webp": {
+  "width": 1600,
+  "height": 1520
+ },
+ "/images/202509-vi-sao-nen-chua-tuy-rang-som.webp": {
+  "width": 437,
+  "height": 494
+ },
+ "/images/202509-cac-muc-do-sau-rang-den-viem-tuy-rang.webp": {
+  "width": 1075,
+  "height": 224
+ },
+ "/images/202509-phau-thuat-xuong-ham-chua-cuoi-ho-loi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-viem-tuy-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-dieu-tri-tuy-co-dau-khong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-quy-trinh-dieu-tri-tuy-tai-nha-khoa.webp": {
+  "width": 1200,
+  "height": 1090
+ },
+ "/images/202509-boc-su-cho-rang-dieu-tri-tuy-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-dieu-tri-tuy-mat-may-lan-hen-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-viem-nha-chu-la-gi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-rang-sau-khi-dieu-tri-tuy-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-cac-giai-doan-cua-viem-nha-chu-03.webp": {
+  "width": 1600,
+  "height": 755
+ },
+ "/images/202509-dieu-tri-viem-nha-chu-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nguyen-nhan-gay-viem-nha-chu-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-viem-loi-la-gi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tac-hai-cua-viem-loi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-image.webp": {
+  "width": 1024,
+  "height": 1024
+ },
+ "/images/202509-chi-phi-dieu-tri-viem-nuou-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ham-thao-lap-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ham-thao-lap-ban-phan-ham-thao-lap-toan-phan-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ai-nen-su-dung-ham-thao-lap-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-khach-hang-su-dung-ham-thao-lap-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-banner-nrk-1.webp": {
+  "width": 1292,
+  "height": 500
+ },
+ "/images/202509-cham-soc-khi-nieng-rang-trong-suot-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-banner-nrk-2.webp": {
+  "width": 480,
+  "height": 605
+ },
+ "/images/202509-rang-khon-la-gi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-cac-loai-rang-khon-moc-lech-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-truong-hop-khong-can-nho-rang-khon-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-khach-hang-nieng-rang-mac-cai-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang-mac-cai-kim-loai.webp": {
+  "width": 1000,
+  "height": 668
+ },
+ "/images/202509-nieng-rang-mac-cai-la-gi-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang.webp": {
+  "width": 900,
+  "height": 1851
+ },
+ "/images/202509-nieng-rang-mac-cai-hoat-dong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang-mac-cai-su-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang-trong-suot-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-khach-hang-nieng-rang-mac-cai.webp": {
+  "width": 1600,
+  "height": 1520
+ },
+ "/images/202509-nieng-rang-trong-suot-zenyum-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-tay-trang-rang-kem-hieu-qua-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang-trong-suot-invisalign-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-nieng-rang-trong-suot-co-gay-dau-khong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nieng-rang-trong-suot-vinci-smile-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-nieng-rang-trong-suot-co-de-su-dung-khong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tay-trang-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ai-nen-tay-trang-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ai-khong-nen-tay-trang-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-nguyen-nhan-gay-e-buot-khi-tay-trang-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tay-trang-rang-co-lam-hai-men-rang-hay-khong-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-minh-hoa-tram-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tram-thua-rang-cua-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-truong-hop-can-tram-rang-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tram-rang-sau-vo-sut-me-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-tram-rang-composite-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tram-mon-co-rang-02.webp": {
+  "width": 1600,
+  "height": 1069
+ },
+ "/images/202509-trong-rang-implant-la-gi.webp": {
+  "width": 380,
+  "height": 410
+ },
+ "/images/202509-loi-ich-lam-rang-implant.webp": {
+  "width": 437,
+  "height": 494
+ },
+ "/images/202509-minh-hoa-tram-rang-inlay-onlay.webp": {
+  "width": 384,
+  "height": 315
+ },
+ "/images/202509-tram-rang-amalgam-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-tram-rang-GIC-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-trong-rang-implant-toan-ham-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-trong-rang-implant-don-le-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ai-khong-nen-trong-rang-implant-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-ai-nen-trong-rang-implant-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-bien-chung-trong-rang-implant-toan-ham-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-rui-ro-khi-trong-rang-implant-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-phuc-hinh-implant-toan-ham-01.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202404-dieu-tri-tuy-rang-can-luu-y-gi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-Dich-vu-tai-nha-khoa-fami.webp": {
+  "width": 1280,
+  "height": 622
+ },
+ "/images/202404-DIEU-TRI-TUY-RANG-NEN-AN-GI.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-thuoc-diet-tuy-rang-co-anh-huong-gi-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-quy-trinh-dat-thuoc-diet-tuy-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-Moc-rang-khon-co-dau-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-khi-nao-su-dung-thuoc-diet-tuy-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-moc-rang-khon-co-nguy-hiem-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-luu-y-khi-moc-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Khi-nao-nen-nho-rang-khon-ham-tren.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-mat-rang-sau-khi-nho-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Cac-buoc-boc-rang-su-1024x768-1.webp": {
+  "width": 1024,
+  "height": 768
+ },
+ "/images/202403-5-luu-y-khi-nho-rang-khon-ham-tren.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-dau-hieu-moc-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-nho-rang-va-mot-so-luu-y.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-viem-tuy-rang-la-gi-1024x768-1.webp": {
+  "width": 1024,
+  "height": 768
+ },
+ "/images/202404-nho-rang-nen-kieng-an-gi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Quy-trinh-dieu-tri-tuy-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Quy-trinh-lay-cao-rang-1024x768-1.webp": {
+  "width": 1024,
+  "height": 768
+ },
+ "/images/202403-Quy-trinh-boc-rang-su.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Cac-buoc-tram-rang-1024x768-1.webp": {
+  "width": 1024,
+  "height": 768
+ },
+ "/images/202403-Quy-trinh-nho-rang-khon.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Quy-trinh-tram-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-dau-hieu-nhan-biet-moc-rang-khenh.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Quy-trinh-cao-voi-rang.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Tram-lai-rang-khon-bi-sau.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Quy-trinh-nho-rang-khon-moi-nhat.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-rang-khenh-co-nen-nieng-khong.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-rang-khenh-trong-tuong-so.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-nho-rang-khon-bi-sau.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-trieu-chung-dau-rang-khon-moc-lech.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-khach-hang-rang-su-ddbio.webp": {
+  "width": 858,
+  "height": 858
+ },
+ "/images/202403-Nhung-bien-chung-cua-rang-khon-moc-lech-90-do.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-Rang-khon-bi-sau-va-cach-dieu-tri.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202403-co-nen-nho-rang-khon-moc-lech.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-khach-hang-rang-su-ddbio-1.webp": {
+  "width": 984,
+  "height": 984
+ },
+ "/images/202509-Mau-rang-su-DDBIO.webp": {
+  "width": 1080,
+  "height": 1080
+ },
+ "/images/202403-Nhung-luu-y-khi-nho-rang-khon-moc-lech-90-do.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-mau-rang-su-lava-1.webp": {
+  "width": 1080,
+  "height": 1080
+ },
+ "/images/202509-the-bao-hanh.webp": {
+  "width": 1600,
+  "height": 1600
+ },
+ "/images/202509-bao-hanh-rang-su-chinh-hang.webp": {
+  "width": 960,
+  "height": 960
+ },
+ "/images/202509-khach-hang-rang-su-orodent.webp": {
+  "width": 1200,
+  "height": 900
+ },
+ "/images/202509-Thong-so-cac-loai-su-lava.webp": {
+  "width": 1600,
+  "height": 2000
+ },
+ "/images/202509-Thong-so-cac-loai-su-orodent.webp": {
+  "width": 1600,
+  "height": 2000
+ },
+ "/images/202509-tru-hiossen-uu-diem-1.webp": {
+  "width": 675,
+  "height": 675
+ },
+ "/images/202404-sau-rang-gay-hoi-mieng-gay-benh-gi.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202404-cach-chua-sau-rang-gay-hoi-mieng.webp": {
+  "width": 1600,
+  "height": 1200
+ },
+ "/images/202509-hop-implant-hiossen.webp": {
+  "width": 776,
+  "height": 902
+ },
+ "/images/202509-cau-tao-tru-implant-hiossen.webp": {
+  "width": 675,
+  "height": 675
+ },
+ "/images/202509-tru-implant-hiossen-2.webp": {
+  "width": 1241,
+  "height": 1755
+ },
+ "/images/202509-hop-tru-implant-osstem.webp": {
+  "width": 1280,
+  "height": 1280
+ },
+ "/images/202509-tru-implant-straumann-sieu-tich-hop-xuong.webp": {
+  "width": 650,
+  "height": 429
+ },
+ "/images/202509-Tru-implant-osstem.webp": {
+  "width": 1241,
+  "height": 1755
+ },
+ "/images/202509-tru-implant-stauuman.webp": {
+  "width": 1241,
+  "height": 1755
+ },
+ "/images/202509-hop-implant-straumann.webp": {
+  "width": 890,
+  "height": 878
+ },
+ "/images/202509-uu-diem-implant-Strauumann.webp": {
+  "width": 1553,
+  "height": 1553
+ },
+ "/images/202509-khach-hang-tru-implant-osstem.webp": {
+  "width": 1600,
+  "height": 1520
+ },
+ "/images/202601-Voucher-Tet-2026-fami_1.webp": {
+  "width": 1600,
+  "height": 1283
+ },
+ "/images/202509-global-D.webp": {
+  "width": 808,
+  "height": 582
+ },
+ "/images/202509-DEVOTO-E-PUTIGNANO.webp": {
+  "width": 600,
+  "height": 393
+ },
+ "/images/202509-osstem-fami.webp": {
+  "width": 656,
+  "height": 832
+ }
+}

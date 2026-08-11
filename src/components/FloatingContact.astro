@@ -1,0 +1,68 @@
+---
+import { CONTACT } from "../consts";
+
+const actions = [
+  { label: "Gọi điện", href: `tel:${CONTACT.phones[0]}`, icon: "phone", accent: true },
+  { label: "Chat Zalo", href: CONTACT.zalo, icon: "chat" },
+  { label: "Messenger", href: CONTACT.messenger, icon: "message" },
+  { label: "Tìm đường", href: CONTACT.mapUrl, icon: "pin" },
+];
+---
+
+{/* Mirrors the original site's persistent contact rail. */}
+<div class="fixed bottom-4 right-4 z-40 flex flex-col-reverse gap-2 sm:bottom-6 sm:right-6">
+  {
+    actions.map((action) => (
+      <a
+        href={action.href}
+        target={action.href.startsWith("http") ? "_blank" : undefined}
+        rel={action.href.startsWith("http") ? "noopener noreferrer" : undefined}
+        class:list={[
+          "group flex h-11 w-11 items-center justify-center rounded-full border transition-all sm:h-12 sm:w-12",
+          action.accent
+            ? "border-transparent bg-brand-500 text-white hover:bg-brand-600"
+            : "border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700",
+        ]}
+      >
+        <span class="sr-only">{action.label}</span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+          {action.icon === "phone" && (
+            <path
+              d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          )}
+          {action.icon === "chat" && (
+            <path
+              d="M12 4c4.4 0 8 2.9 8 6.5 0 3.6-3.6 6.5-8 6.5-.9 0-1.7-.1-2.5-.3L5 18.5l1.1-2.9C4.8 14.4 4 12.6 4 10.5 4 6.9 7.6 4 12 4Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          )}
+          {action.icon === "message" && (
+            <path
+              d="M12 4c4.4 0 8 3.2 8 7.2s-3.6 7.2-8 7.2c-.9 0-1.8-.1-2.6-.4L5 20l1.2-3.4A7 7 0 0 1 4 11.2C4 7.2 7.6 4 12 4Zm-3.6 9.2 2.9-3 1.7 1.7 2.6-2.6-2.9 3-1.7-1.7-2.6 2.6Z"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+          )}
+          {action.icon === "pin" && (
+            <>
+              <path
+                d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            </>
+          )}
+        </svg>
+      </a>
+    ))
+  }
+</div>

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Questrial", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand palette sampled from the original site. */
+  --color-brand-50: #eefafb;
+  --color-brand-100: #d3f1f4;
+  --color-brand-200: #ace3e9;
+  --color-brand-300: #74cdd8;
+  --color-brand-400: #43b3c2;
+  --color-brand-500: #2997aa;
+  --color-brand-600: #237c8f;
+  --color-brand-700: #226475;
+  --color-brand-800: #235360;
+  --color-brand-900: #214652;
+  --color-brand-950: #102d37;
+
+  --color-gold-50: #fdf8ed;
+  --color-gold-100: #f9edcc;
+  --color-gold-200: #f3d995;
+  --color-gold-300: #eec05f;
+  --color-gold-400: #eba326;
+  --color-gold-500: #e28d1a;
+  --color-gold-600: #c66d13;
+  --color-gold-700: #a45014;
+  --color-gold-800: #863f17;
+  --color-gold-900: #6f3516;
+
+  --color-ink: #2c2f32;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sticky header offset for in-page anchors. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/**
+ * Styling for migrated WordPress markup, which arrives as a raw HTML string
+ * and therefore cannot carry utility classes of its own.
+ */
+@utility prose-article {
+  @apply prose prose-slate max-w-none;
+  @apply prose-headings:font-display prose-headings:tracking-tight;
+  @apply prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-2xl prose-h2:sm:text-3xl;
+  @apply prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-h3:sm:text-2xl;
+  @apply prose-p:leading-relaxed;
+  @apply prose-a:text-brand-600 prose-a:underline-offset-4 hover:prose-a:text-brand-700;
+  @apply prose-strong:text-ink;
+  @apply prose-img:rounded-xl prose-img:w-full prose-img:h-auto;
+  @apply prose-figcaption:text-center prose-figcaption:italic;
+  @apply prose-li:marker:text-brand-500;
+}

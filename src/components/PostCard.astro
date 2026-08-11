@@ -1,0 +1,46 @@
+---
+import { formatDate } from "../lib/format";
+
+interface Props {
+  href: string;
+  title: string;
+  image?: string | null;
+  date?: string | null;
+  excerpt?: string | null;
+  eager?: boolean;
+}
+
+const { href, title, image, date, excerpt, eager = false } = Astro.props;
+---
+
+<article class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-brand-300">
+  <a href={href} class="block aspect-[16/10] overflow-hidden bg-slate-100">
+    {
+      image ? (
+        <img
+          src={image}
+          alt=""
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      ) : (
+        <span class="grid h-full w-full place-items-center font-display text-3xl text-brand-200">F</span>
+      )
+    }
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    {date && <time datetime={date} class="text-xs text-slate-500">{formatDate(date)}</time>}
+    <h3 class="mt-1.5 font-display text-lg leading-snug text-ink">
+      <a href={href} class="transition-colors hover:text-brand-700">{title}</a>
+    </h3>
+    {excerpt && <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{excerpt}</p>}
+    <a
+      href={href}
+      class="mt-4 inline-flex items-center gap-1 self-start text-sm font-medium text-brand-700"
+    >
+      Xem chi tiết
+      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+    </a>
+  </div>
+</article>
